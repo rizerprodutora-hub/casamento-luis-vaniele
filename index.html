@@ -123,6 +123,30 @@ main,footer{position:relative;z-index:2}
 .horas small{font-size:.85rem;color:var(--cinza)}
 .horas b.tic{animation:tic .45s ease-out}
 @keyframes tic{from{opacity:.25;transform:translateY(-6px)}}
+.relogio3d{perspective:900px;margin:8px auto 0;width:min(260px,70vw)}
+.relogio{aspect-ratio:1;border-radius:50%;padding:14px;background:conic-gradient(from 210deg,#f4f4f4,#9a9a9a,#e9e9e9,#7d7d7d,#f2f2f2,#a5a5a5,#f4f4f4);box-shadow:0 2px 0 #fff inset,0 -3px 6px rgba(0,0,0,.25) inset,0 30px 40px -18px rgba(0,0,0,.45),0 8px 14px -6px rgba(0,0,0,.3);transform:rotateX(16deg);transition:transform .3s;animation:paira 6s ease-in-out infinite}
+@keyframes paira{50%{transform:rotateX(8deg) translateY(-6px)}}
+.mostrador{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffffff,#f1f1ef 70%,#e2e2df);box-shadow:inset 0 3px 10px rgba(0,0,0,.25);overflow:hidden}
+.marcas i{position:absolute;left:50%;top:0;width:1px;height:50%;transform-origin:50% 100%}
+.marcas i::before{content:"";position:absolute;top:6px;left:0;width:1px;height:6px;background:#222}
+.marcas i.g::before{width:3px;left:-1px;height:12px;background:#111}
+.nums span{position:absolute;inset:0;transform:rotate(var(--a))}
+.nums em{position:absolute;top:22px;left:50%;transform:translateX(-50%) rotate(calc(-1*var(--a)));font-style:normal;font-family:'Jost';font-weight:500;font-size:clamp(.8rem,3.4vw,1.05rem);color:#111}
+.marca-txt{position:absolute;top:63%;left:0;right:0;text-align:center;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#777}
+.pt{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px;transition:transform .5s cubic-bezier(.4,2.2,.5,1)}
+.pt.h{width:6px;height:27%;margin-left:-3px;background:#151515}
+.pt.m{width:4px;height:38%;margin-left:-2px;background:#151515}
+.pt.s{width:2px;height:44%;margin-left:-1px;background:#c8102e;box-shadow:0 0 0 0 transparent}
+.pt.s::after{content:"";position:absolute;bottom:-18%;left:0;width:2px;height:18%;background:#c8102e}
+.pt{filter:drop-shadow(1px 3px 2px rgba(0,0,0,.3))}
+.eixo{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#c8102e;box-shadow:0 0 0 3px #151515}
+.vidro{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%);pointer-events:none}
+.visor{display:inline-flex;align-items:center;gap:6px;margin-top:28px;background:#111;color:#fff;border-radius:12px;padding:12px 18px;box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 10px 20px -10px rgba(0,0,0,.6)}
+.visor div{min-width:54px}
+.visor b{display:block;font-family:'Jost';font-weight:500;font-size:2rem;line-height:1.05;font-variant-numeric:tabular-nums lining-nums}
+.visor small{font-size:.72rem;color:#aaa}
+.visor span{font-size:1.6rem;color:#666;padding-bottom:16px}
+.visor b.tic{animation:tic .45s ease-out}
 .convite-card .quando{margin-top:26px;color:var(--cinza);font-size:.98rem}
 /* VERSO */
 .verso blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(1.55rem,3.4vw,2.3rem);line-height:1.4;color:var(--oliva-esc);max-width:800px;margin:0 auto}
@@ -305,7 +329,12 @@ footer p{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:
       <span class="foil" id="dias">00</span>
       <div class="lbl" id="lblDias">dias para o nosso sim</div>
       <div class="fio"></div>
-      <div class="horas"><div><b id="hh">00</b><small>horas</small></div><div><b id="mm">00</b><small>minutos</small></div><div><b id="ss">00</b><small>segundos</small></div></div>
+      <div class="relogio3d"><div class="relogio" id="relogio">
+        <div class="mostrador"><div class="marcas"><i style="transform:rotate(0deg)" class="g"></i><i style="transform:rotate(6deg)" class=""></i><i style="transform:rotate(12deg)" class=""></i><i style="transform:rotate(18deg)" class=""></i><i style="transform:rotate(24deg)" class=""></i><i style="transform:rotate(30deg)" class="g"></i><i style="transform:rotate(36deg)" class=""></i><i style="transform:rotate(42deg)" class=""></i><i style="transform:rotate(48deg)" class=""></i><i style="transform:rotate(54deg)" class=""></i><i style="transform:rotate(60deg)" class="g"></i><i style="transform:rotate(66deg)" class=""></i><i style="transform:rotate(72deg)" class=""></i><i style="transform:rotate(78deg)" class=""></i><i style="transform:rotate(84deg)" class=""></i><i style="transform:rotate(90deg)" class="g"></i><i style="transform:rotate(96deg)" class=""></i><i style="transform:rotate(102deg)" class=""></i><i style="transform:rotate(108deg)" class=""></i><i style="transform:rotate(114deg)" class=""></i><i style="transform:rotate(120deg)" class="g"></i><i style="transform:rotate(126deg)" class=""></i><i style="transform:rotate(132deg)" class=""></i><i style="transform:rotate(138deg)" class=""></i><i style="transform:rotate(144deg)" class=""></i><i style="transform:rotate(150deg)" class="g"></i><i style="transform:rotate(156deg)" class=""></i><i style="transform:rotate(162deg)" class=""></i><i style="transform:rotate(168deg)" class=""></i><i style="transform:rotate(174deg)" class=""></i><i style="transform:rotate(180deg)" class="g"></i><i style="transform:rotate(186deg)" class=""></i><i style="transform:rotate(192deg)" class=""></i><i style="transform:rotate(198deg)" class=""></i><i style="transform:rotate(204deg)" class=""></i><i style="transform:rotate(210deg)" class="g"></i><i style="transform:rotate(216deg)" class=""></i><i style="transform:rotate(222deg)" class=""></i><i style="transform:rotate(228deg)" class=""></i><i style="transform:rotate(234deg)" class=""></i><i style="transform:rotate(240deg)" class="g"></i><i style="transform:rotate(246deg)" class=""></i><i style="transform:rotate(252deg)" class=""></i><i style="transform:rotate(258deg)" class=""></i><i style="transform:rotate(264deg)" class=""></i><i style="transform:rotate(270deg)" class="g"></i><i style="transform:rotate(276deg)" class=""></i><i style="transform:rotate(282deg)" class=""></i><i style="transform:rotate(288deg)" class=""></i><i style="transform:rotate(294deg)" class=""></i><i style="transform:rotate(300deg)" class="g"></i><i style="transform:rotate(306deg)" class=""></i><i style="transform:rotate(312deg)" class=""></i><i style="transform:rotate(318deg)" class=""></i><i style="transform:rotate(324deg)" class=""></i><i style="transform:rotate(330deg)" class="g"></i><i style="transform:rotate(336deg)" class=""></i><i style="transform:rotate(342deg)" class=""></i><i style="transform:rotate(348deg)" class=""></i><i style="transform:rotate(354deg)" class=""></i></div><div class="nums"><span style="--a:30deg"><em>1</em></span><span style="--a:60deg"><em>2</em></span><span style="--a:90deg"><em>3</em></span><span style="--a:120deg"><em>4</em></span><span style="--a:150deg"><em>5</em></span><span style="--a:180deg"><em>6</em></span><span style="--a:210deg"><em>7</em></span><span style="--a:240deg"><em>8</em></span><span style="--a:270deg"><em>9</em></span><span style="--a:300deg"><em>10</em></span><span style="--a:330deg"><em>11</em></span><span style="--a:360deg"><em>12</em></span></div>
+          <div class="marca-txt">contagem regressiva</div>
+          <div class="pt h" id="ph"></div><div class="pt m" id="pm"></div><div class="pt s" id="ps"></div><div class="eixo"></div>
+          <div class="vidro"></div></div></div></div>
+      <div class="visor"><div><b id="hh">00</b><small>horas</small></div><span>:</span><div><b id="mm">00</b><small>min</small></div><span>:</span><div><b id="ss">00</b><small>seg</small></div></div>
       <p class="quando">Segunda-feira, 14 de dezembro de 2026, às 15h</p>
     </div>
   </div>
@@ -462,6 +491,8 @@ function tick(){
   else{$('faltam').textContent=dc===1?'falta':'faltam';$('dias').textContent=dc;$('lblDias').textContent=(dc===1?'dia':'dias')+' para o nosso sim';}
   $('barraTxt').textContent=dc<=0?'É hoje!':`${dc===1?'Falta':'Faltam'} ${dc} ${dc===1?'dia':'dias'}`;
   poe('hh',pad(dc<=0?Math.floor(r/36e5):Math.floor(r/36e5)%24));poe('mm',pad(Math.floor(r/6e4)%60));poe('ss',pad(Math.floor(r/1e3)%60));
+  const H=Math.floor(r/36e5)%12,M=Math.floor(r/6e4)%60,Sg=Math.floor(r/1e3)%60;
+  $('ph').style.transform=`rotate(${(H+M/60)*30}deg)`;$('pm').style.transform=`rotate(${(M+Sg/60)*6}deg)`;$('ps').style.transform=`rotate(${Sg*6}deg)`;
   setTimeout(tick,1000);
 }
 tick();
