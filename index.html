@@ -295,8 +295,8 @@ footer p{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:
 .pag-btn{width:100%;padding:20px;font-size:1.1rem}
 .pag-btn.ok{background:var(--oliva)}
 .como{list-style:none;counter-reset:c;margin:22px 0 6px;display:grid;gap:12px}
-.como li{counter-increment:c;display:flex;gap:14px;align-items:flex-start;color:var(--cinza)}
-.como li::before{content:counter(c);flex:none;width:30px;height:30px;border-radius:50%;background:var(--creme);color:var(--oliva-esc);display:grid;place-items:center;font-weight:600;border:1px solid var(--borda)}
+.como li{counter-increment:c;position:relative;padding:3px 0 0 44px;color:var(--cinza)}
+.como li::before{content:counter(c);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--creme);color:var(--oliva-esc);display:grid;place-items:center;font-weight:600;border:1px solid var(--borda)}
 .como b{color:var(--oliva-esc);font-weight:600}
 .resumo{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:6px 20px;margin-bottom:20px}
 .resumo div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #eee5d2;font-size:.98rem}
