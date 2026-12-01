@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luís & Vaniele · 14.12.2026</title>
+<meta name="description" content="Você é nosso convidado! Casamento de Luís & Vaniele — 14 de dezembro de 2026, às 15h, em Vilas do Atlântico.">
+<meta property="og:title" content="Luís & Vaniele · Vamos casar!">
+<meta property="og:description" content="14 de dezembro de 2026 · 15h · Vilas do Atlântico, Lauro de Freitas">
+<meta property="og:image" content="https://rizerprodutora-hub.github.io/casamento-luis-vaniele/img/casal.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4f5a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --branco:#fbf8f1; --creme:#f3eee2; --oliva:#55602f; --oliva-esc:#3a4220; --oliva-claro:#8a9460;
+  --ouro:#b8955a; --ouro-claro:#dcc394; --tinta:#2c2f22;
+  --grad-ouro:linear-gradient(120deg,#9c7a3f 0%,#e2c78e 45%,#b8955a 70%,#8f6e35 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--branco);color:var(--tinta);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.serif{font-family:'Cormorant Garamond',serif}
+.ouro-txt{background:var(--grad-ouro);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{width:min(1080px,90vw);margin:0 auto}
+section{padding:110px 0;position:relative}
+.eyebrow{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--ouro);font-weight:500}
+h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;color:var(--oliva-esc);margin:.4em 0 .3em}
+.center{text-align:center}
+.lead{max-width:560px;margin:0 auto;color:#5b5e4f;font-size:1.05rem}
+
+/* ornamento */
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto;color:var(--ouro)}
+.orn::before,.orn::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--ouro))}
+.orn::after{transform:scaleX(-1)}
+.orn svg{width:26px;height:26px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:.4s}
+nav.solid{background:rgba(251,248,241,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(184,149,90,.25);padding:12px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+nav .mono{font-family:'Great Vibes',cursive;font-size:1.9rem;color:#fff;text-decoration:none;transition:.4s}
+nav.solid .mono{color:var(--oliva)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{text-decoration:none;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#fff;font-weight:400;transition:.3s}
+nav.solid ul a{color:var(--oliva-esc)}
+nav ul a:hover{color:var(--ouro-claro)}
+nav.solid ul a:hover{color:var(--ouro)}
+@media(max-width:820px){nav ul{display:none}}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;padding:0 0 90px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('img/casal.jpg') center 22%/cover no-repeat;transform:scale(1.08);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,34,16,.35) 0%,rgba(30,34,16,.05) 35%,rgba(42,48,22,.55) 68%,rgba(30,34,16,.88) 100%)}
+.hero-in{position:relative;z-index:2;padding:0 20px}
+.hero .eyebrow{color:var(--ouro-claro);opacity:0;animation:up 1s .4s forwards}
+.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(4rem,13vw,8.5rem);line-height:1;margin:.15em 0 .1em;text-shadow:0 4px 30px rgba(0,0,0,.3);opacity:0;animation:up 1.2s .7s forwards}
+.hero h1 .amp{font-size:.6em;padding:0 .12em;background:var(--grad-ouro);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .data{font-family:'Cormorant Garamond',serif;font-size:clamp(1.15rem,2.6vw,1.6rem);letter-spacing:.35em;opacity:0;animation:up 1s 1.1s forwards}
+.hero .data span{color:var(--ouro-claro)}
+.hero .cta{opacity:0;animation:up 1s 1.4s forwards;margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:22px;height:36px;border:1px solid rgba(255,255,255,.6);border-radius:12px}
+.scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;background:var(--ouro-claro);border-radius:2px;animation:sc 1.8s infinite}
+@keyframes sc{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(12px)}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;text-decoration:none;cursor:pointer;border:0;transition:.35s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-ouro{background:var(--grad-ouro);background-size:200% 100%;color:#fff;box-shadow:0 10px 30px -10px rgba(156,122,63,.7)}
+.btn-ouro:hover{background-position:100% 0;transform:translateY(-2px)}
+.btn-oliva{background:var(--oliva);color:#fff}
+.btn-oliva:hover{background:var(--oliva-esc);transform:translateY(-2px)}
+.btn-linha{background:transparent;color:var(--oliva-esc);border:1px solid var(--ouro)}
+.btn-linha:hover{background:var(--ouro);color:#fff}
+.hero .btn-linha{color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn-linha:hover{background:#fff;color:var(--oliva-esc)}
+
+/* VERSÍCULO */
+.verso{background:var(--branco)}
+.verso blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.45;color:var(--oliva-esc);max-width:820px;margin:0 auto}
+.verso cite{display:block;margin-top:18px;font-style:normal;font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ouro)}
+.convite{margin-top:56px;font-size:1.08rem;color:#5b5e4f;max-width:600px;margin-left:auto;margin-right:auto}
+
+/* CONTAGEM */
+.contagem{background:var(--oliva);color:#fff;overflow:hidden}
+.contagem::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(220,195,148,.18),transparent 45%),radial-gradient(circle at 85% 80%,rgba(220,195,148,.14),transparent 45%)}
+.contagem .wrap{position:relative}
+.contagem h2{color:#fff}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:720px;margin:44px auto 0}
+.timer div{border:1px solid rgba(220,195,148,.45);border-radius:18px;padding:26px 8px;background:rgba(255,255,255,.04)}
+.timer b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.4rem,7vw,4rem);line-height:1;background:var(--grad-ouro);-webkit-background-clip:text;background-clip:text;color:transparent}
+.timer small{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+
+/* CERIMÔNIA */
+.cer-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:50px}
+.foto-moldura{position:relative;padding:14px}
+.foto-moldura::before{content:"";position:absolute;inset:0;border:1px solid var(--ouro);border-radius:220px 220px 14px 14px}
+.foto-moldura img{border-radius:210px 210px 8px 8px;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;width:100%}
+.infos{display:grid;gap:22px}
+.info{display:flex;gap:18px;align-items:flex-start}
+.info .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--creme);color:var(--oliva);border:1px solid rgba(184,149,90,.4)}
+.info .ic svg{width:22px;height:22px}
+.info h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.45rem;color:var(--oliva-esc);line-height:1.2}
+.info p{color:#5b5e4f}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.mapa{margin-top:60px;border-radius:22px;overflow:hidden;border:1px solid rgba(184,149,90,.35);box-shadow:0 30px 60px -35px rgba(58,66,32,.5)}
+.mapa iframe{width:100%;height:360px;border:0;display:block;filter:saturate(.75) sepia(.12)}
+@media(max-width:820px){.cer-grid{grid-template-columns:1fr}.foto-moldura{max-width:380px;margin:0 auto}}
+
+/* TRAJE */
+.traje{background:var(--creme)}
+.cores{display:flex;justify-content:center;gap:40px;margin-top:40px;flex-wrap:wrap}
+.cor{text-align:center}
+.cor .bola{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;position:relative;box-shadow:0 12px 30px -14px rgba(0,0,0,.35)}
+.cor .bola::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:2px;background:#a33a2c;transform:rotate(-45deg);border-radius:2px}
+.cor b{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--oliva-esc);display:block}
+.cor small{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#a33a2c}
+.traje .nota{margin-top:34px}
+
+/* PRESENTES */
+.presentes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:50px}
+.pres{background:#fff;border:1px solid rgba(184,149,90,.3);border-radius:22px;padding:34px 26px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:.4s;position:relative;overflow:hidden}
+.pres::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-ouro);transform:scaleX(0);transition:.5s}
+.pres:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(58,66,32,.45)}
+.pres:hover::before{transform:scaleX(1)}
+.pres .ic{width:62px;height:62px;border-radius:50%;background:var(--creme);display:grid;place-items:center;color:var(--oliva);margin-bottom:18px}
+.pres .ic svg{width:28px;height:28px}
+.pres h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.4rem;line-height:1.25;color:var(--oliva-esc);min-height:2.5em;display:flex;align-items:center}
+.pres .valor{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;margin:6px 0 20px}
+.pres .btn{width:100%;margin-top:auto}
+.pres.livre{background:var(--oliva);border-color:var(--oliva)}
+.pres.livre h3,.pres.livre p{color:#fff}
+.pres.livre .ic{background:rgba(255,255,255,.1);color:var(--ouro-claro)}
+.pres.livre p{font-size:.92rem;opacity:.85;margin:6px 0 20px}
+
+.pix-box{margin:60px auto 0;max-width:620px;background:#fff;border:1px dashed var(--ouro);border-radius:22px;padding:30px;text-align:center}
+.pix-box .chave{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,5vw,2.2rem);font-weight:600;color:var(--oliva-esc);letter-spacing:.06em;margin:6px 0 16px}
+
+/* RSVP */
+.rsvp{background:linear-gradient(180deg,var(--branco),var(--creme))}
+.form{max-width:560px;margin:46px auto 0;background:#fff;border-radius:26px;padding:40px 34px;border:1px solid rgba(184,149,90,.3);box-shadow:0 40px 70px -45px rgba(58,66,32,.45);text-align:left}
+.campo{margin-bottom:20px}
+.campo label{display:block;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--oliva);margin-bottom:8px;font-weight:500}
+.campo input,.campo textarea,.campo select{width:100%;padding:14px 16px;border:1px solid #ddd3bd;border-radius:12px;font-family:'Jost',sans-serif;font-size:1rem;background:var(--branco);color:var(--tinta);transition:.3s;font-weight:400}
+.campo input:focus,.campo textarea:focus,.campo select:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 4px rgba(184,149,90,.15)}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes label{margin:0;text-align:center;padding:15px 10px;border:1px solid #ddd3bd;border-radius:12px;cursor:pointer;letter-spacing:.1em;text-transform:none;font-size:.95rem;color:var(--tinta);font-weight:400;transition:.3s;background:var(--branco)}
+.opcoes input:checked+label{background:var(--oliva);color:#fff;border-color:var(--oliva)}
+.form .btn{width:100%;margin-top:6px;padding:18px}
+.erro{color:#a33a2c;font-size:.85rem;margin-top:6px;display:none}
+
+/* FOOTER */
+footer{background:var(--oliva-esc);color:#e9e4d4;text-align:center;padding:80px 20px 50px}
+footer .script{font-size:3.6rem;line-height:1;color:var(--ouro-claro)}
+footer p{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-top:12px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(30,34,16,.6);backdrop-filter:blur(6px)}
+.modal.on{display:flex;animation:fd .3s}
+@keyframes fd{from{opacity:0}}
+.modal-in{background:var(--branco);border-radius:26px;max-width:440px;width:100%;padding:40px 30px 30px;text-align:center;position:relative;animation:up .4s;max-height:92vh;overflow:auto}
+.fechar{position:absolute;top:14px;right:16px;background:none;border:0;font-size:1.8rem;line-height:1;color:var(--oliva);cursor:pointer;width:40px;height:40px}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;color:var(--oliva-esc);line-height:1.2}
+.modal .valor{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;margin:4px 0 18px}
+.passo{background:#fff;border:1px solid rgba(184,149,90,.3);border-radius:16px;padding:18px;margin-bottom:12px;text-align:left}
+.passo small{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);font-weight:500;margin-bottom:6px}
+.passo .linha{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.passo code{font-family:'Jost',sans-serif;font-size:1.15rem;font-weight:500;color:var(--oliva-esc);word-break:break-all}
+.passo code.mini{font-size:.72rem;font-weight:400;color:#6b6e5e;display:block;max-height:3.2em;overflow:hidden}
+.copiar{flex:none;background:var(--oliva);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-family:'Jost';font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.3s;font-weight:500}
+.copiar:hover{background:var(--oliva-esc)}
+.copiar.ok{background:var(--ouro)}
+.livre-in{display:flex;align-items:center;border:1px solid #ddd3bd;border-radius:12px;background:#fff;padding:0 14px;margin:6px 0 16px}
+.livre-in span{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--ouro);font-weight:600}
+.livre-in input{border:0;outline:0;background:transparent;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--oliva-esc);width:100%;padding:10px}
+.modal .obs{font-size:.85rem;color:#6b6e5e;margin:10px 0 16px}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,40px);background:var(--oliva-esc);color:#fff;padding:13px 26px;border-radius:999px;font-size:.85rem;letter-spacing:.06em;opacity:0;transition:.4s;z-index:200;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* whatsapp flutuante */
+.zap{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--oliva);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(58,66,32,.6);color:#fff;transition:.3s}
+.zap:hover{transform:scale(1.08);background:var(--ouro)}
+.zap svg{width:26px;height:26px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero *{opacity:1!important}}
+@media(max-width:560px){section{padding:84px 0}.timer{gap:8px}.timer div{padding:18px 4px;border-radius:14px}.timer small{font-size:.55rem;letter-spacing:.15em}.form{padding:30px 22px}.cores{gap:26px}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="mono">L &amp; V</a>
+    <ul>
+      <li><a href="#cerimonia">Cerimônia</a></li>
+      <li><a href="#traje">Traje</a></li>
+      <li><a href="#presentes">Presentes</a></li>
+      <li><a href="#confirmar">Confirmar presença</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-bg" role="img" aria-label="Luís e Vaniele se beijando na praia"></div>
+  <div class="hero-in">
+    <p class="eyebrow">Vamos nos casar</p>
+    <h1>Luís <span class="amp">&amp;</span> Vaniele</h1>
+    <p class="data">14 <span>·</span> 12 <span>·</span> 2026</p>
+    <div class="cta">
+      <a href="#confirmar" class="btn btn-ouro">Confirmar presença</a>
+      <a href="#presentes" class="btn btn-linha">Lista de presentes</a>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<section class="verso center">
+  <div class="wrap rv">
+    <div class="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></div>
+    <blockquote>“Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do Senhor fez isto.”<cite>Isaías 41:20</cite></blockquote>
+    <p class="convite">Com a bênção de Deus e o coração cheio de alegria, convidamos você para celebrar conosco o dia em que nossas histórias se tornam uma só. Sua presença vai tornar esse momento ainda mais especial.</p>
+  </div>
+</section>
+
+<section class="contagem center">
+  <div class="wrap rv">
+    <p class="eyebrow" style="color:var(--ouro-claro)">Falta pouco</p>
+    <h2>Contagem para o grande dia</h2>
+    <div class="timer" id="timer">
+      <div><b id="d">00</b><small>Dias</small></div>
+      <div><b id="h">00</b><small>Horas</small></div>
+      <div><b id="m">00</b><small>Minutos</small></div>
+      <div><b id="s">00</b><small>Segundos</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="cerimonia">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="eyebrow">Cerimônia &amp; Recepção</p>
+      <h2>Onde e quando</h2>
+    </div>
+    <div class="cer-grid">
+      <div class="foto-moldura rv"><img src="img/casal.jpg" alt="Luís e Vaniele" loading="lazy"></div>
+      <div class="infos rv">
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <div><h3>Segunda-feira, 14 de dezembro de 2026</h3><p>Reserve essa data na sua agenda</p></div>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><h3>15h00</h3><p>Chegue com antecedência para não perder nenhum momento</p></div>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div><h3>R. Praia Funda, 31</h3><p>Pouso Alegre, Buraquinho — Vilas do Atlântico<br>Lauro de Freitas — BA, 42707-220</p></div>
+        </div>
+        <div class="acoes">
+          <a class="btn btn-oliva" href="https://share.google/QpJvaB1GewwSD2j5c" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>Como chegar</a>
+          <a class="btn btn-linha" id="agenda" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M12 11v6M9 14h6M8 3v4M16 3v4"/></svg>Salvar na agenda</a>
+        </div>
+      </div>
+    </div>
+    <div class="mapa rv">
+      <iframe title="Mapa do local do casamento" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=R.%20Praia%20Funda%2C%2031%20-%20Vilas%20do%20Atl%C3%A2ntico%2C%20Lauro%20de%20Freitas%20-%20BA%2C%2042707-220&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="traje center" id="traje">
+  <div class="wrap rv">
+    <p class="eyebrow">Traje</p>
+    <h2>Cores reservadas aos noivos</h2>
+    <p class="lead">Para deixar as fotos ainda mais lindas, pedimos com carinho que os convidados evitem estas cores:</p>
+    <div class="cores">
+      <div class="cor"><div class="bola" style="background:#fff;border:1px solid #e6dfcd"></div><b>Branco</b><small>Evitar</small></div>
+      <div class="cor"><div class="bola" style="background:#6b7339"></div><b>Verde oliva</b><small>Evitar</small></div>
+    </div>
+    <p class="lead nota">Fique à vontade com todas as outras cores. A cerimônia é na praia — vale escolher um calçado confortável para a areia.</p>
+  </div>
+</section>
+
+<section id="presentes">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="eyebrow">Lista de presentes</p>
+      <h2>Um carinho para os noivos</h2>
+      <p class="lead">Sua presença é o nosso maior presente. Mas, se quiser nos abençoar com algo a mais, escolha uma opção abaixo e envie pelo Pix.</p>
+    </div>
+    <div class="presentes-grid" id="lista"></div>
+
+    <div class="pix-box rv">
+      <p class="eyebrow">Chave Pix (celular)</p>
+      <p class="chave">(71) 99254-7612</p>
+      <button class="btn btn-ouro" data-copiar="71992547612"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copiar chave Pix</button>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp center" id="confirmar">
+  <div class="wrap rv">
+    <p class="eyebrow">RSVP</p>
+    <h2>Confirme sua presença</h2>
+    <p class="lead">Preencha abaixo e envie direto para o WhatsApp dos noivos.</p>
+    <form class="form" id="form" novalidate>
+      <div class="campo">
+        <label for="nome">Seu nome completo</label>
+        <input id="nome" name="nome" autocomplete="name" placeholder="Como está no convite">
+        <p class="erro" id="erro-nome">Digite seu nome, por favor.</p>
+      </div>
+      <div class="campo">
+        <label>Você vai?</label>
+        <div class="opcoes">
+          <input type="radio" name="vai" id="sim" value="sim" checked><label for="sim">Sim, estarei lá!</label>
+          <input type="radio" name="vai" id="nao" value="nao"><label for="nao">Não poderei ir</label>
+        </div>
+      </div>
+      <div class="campo" id="campo-qtd">
+        <label for="qtd">Quantas pessoas (contando você)?</label>
+        <select id="qtd">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="msg">Recado para os noivos (opcional)</label>
+        <textarea id="msg" rows="3" placeholder="Deixe uma mensagem de carinho"></textarea>
+      </div>
+      <button class="btn btn-oliva" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="script">Luís &amp; Vaniele</div>
+  <p>14 · 12 · 2026 — Vilas do Atlântico</p>
+</footer>
+
+<a class="zap" href="https://wa.me/5571992547612" target="_blank" rel="noopener" aria-label="Falar com os noivos no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
+  <div class="modal-in">
+    <button class="fechar" id="fechar" aria-label="Fechar">&times;</button>
+    <p class="eyebrow">Presentear com Pix</p>
+    <h3 id="m-titulo"></h3>
+    <div id="m-valor-box"></div>
+    <div class="passo">
+      <small>1 · Chave Pix (celular)</small>
+      <div class="linha"><code>71992547612</code><button class="copiar" data-copiar="71992547612">Copiar</button></div>
+    </div>
+    <div class="passo">
+      <small>Ou · Pix copia e cola (já com o valor)</small>
+      <div class="linha"><code class="mini" id="m-br"></code><button class="copiar" id="m-copiar-br">Copiar</button></div>
+    </div>
+    <p class="obs">Abra o app do seu banco, escolha Pix e cole. Depois, se quiser, avise os noivos:</p>
+    <a class="btn btn-ouro" id="m-zap" target="_blank" rel="noopener" style="width:100%">Avisar no WhatsApp</a>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+const ZAP='5571992547612', CHAVE='+5571992547612';
+const ic={
+  coracao:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/>',
+  doce:'<path d="M4 14h16l-1.5 6h-13L4 14Z"/><path d="M6 14a6 6 0 0 1 12 0M12 4v4"/>',
+  jantar:'<path d="M7 3v8a2 2 0 0 0 2 2v8M7 3v5M11 3v5M9 3v5M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>',
+  lua:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
+  casa:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',
+  ceu:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/>',
+  livre:'<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/>'
+};
+const presentes=[
+  ['Só pra não dizer que eu dei nada',250,'coracao'],
+  ['Sobremesa dos noivos',100,'doce'],
+  ['Um jantar legal',380,'jantar'],
+  ['Pra curtir a lua de mel',600,'lua'],
+  ['Apoiando a casa nova',1000,'casa'],
+  ['Só se Deus tocar em seu coração',5000,'ceu']
+];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+
+// lista
+const lista=document.getElementById('lista');
+lista.innerHTML=presentes.map((p,i)=>`<div class="pres rv"><div class="ic">${svg(p[2])}</div><h3>${p[0]}</h3><div class="valor ouro-txt">${brl(p[1])}</div><button class="btn btn-oliva" data-i="${i}">Presentear</button></div>`).join('')+
+`<div class="pres livre rv"><div class="ic">${svg('livre')}</div><h3>Valor livre</h3><p>Escolha o valor que o seu coração mandar</p><button class="btn btn-ouro" data-i="livre">Presentear</button></div>`;
+
+// Pix BR Code (EMV)
+const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function brcode(valor){
+  let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',CHAVE))+f('52','0000')+f('53','986');
+  if(valor>0)p+=f('54',valor.toFixed(2));
+  p+=f('58','BR')+f('59','LUIS E VANIELE')+f('60','LAURO DE FREITA')+f('62',f('05','CASAMENTO'))+'6304';
+  return p+crc16(p);
+}
+
+// modal
+const modal=document.getElementById('modal'),mBox=document.getElementById('m-valor-box'),mBr=document.getElementById('m-br'),mZap=document.getElementById('m-zap');
+let atual={nome:'',valor:0};
+function atualiza(){
+  mBr.textContent=brcode(atual.valor);
+  const txt=`Oi, Luís e Vaniele! 💛 Acabei de enviar o presente "${atual.nome}"${atual.valor?` (${brl(atual.valor)})`:''} pelo Pix. Felicidades ao casal!`;
+  mZap.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;
+}
+function abre(i){
+  if(i==='livre'){
+    atual={nome:'Valor livre',valor:0};
+    mBox.innerHTML='<div class="livre-in"><span>R$</span><input id="m-livre" inputmode="decimal" placeholder="0,00" aria-label="Valor do presente"></div>';
+    setTimeout(()=>{const inp=document.getElementById('m-livre');inp.focus();inp.oninput=()=>{atual.valor=parseFloat(inp.value.replace(/\./g,'').replace(',','.'))||0;atualiza()}},50);
+  }else{
+    atual={nome:presentes[i][0],valor:presentes[i][1]};
+    mBox.innerHTML=`<div class="valor ouro-txt">${brl(atual.valor)}</div>`;
+  }
+  document.getElementById('m-titulo').textContent=atual.nome;
+  atualiza();modal.classList.add('on');document.body.style.overflow='hidden';
+}
+function fecha(){modal.classList.remove('on');document.body.style.overflow=''}
+lista.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)abre(b.dataset.i)});
+document.getElementById('fechar').onclick=fecha;
+modal.onclick=e=>{if(e.target===modal)fecha()};
+addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+
+// copiar
+const toast=document.getElementById('toast');let tt;
+async function copia(txt,btn,msg){
+  try{await navigator.clipboard.writeText(txt)}catch{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  toast.textContent=msg||'Copiado!';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200);
+  if(btn&&btn.classList.contains('copiar')){const o=btn.textContent;btn.textContent='Copiado ✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},2000)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copiar]');if(b)copia(b.dataset.copiar,b,'Chave Pix copiada!')});
+document.getElementById('m-copiar-br').onclick=e=>copia(mBr.textContent,e.currentTarget,'Pix copia e cola copiado!');
+
+// contagem (15h horário da Bahia, UTC-3)
+const alvo=new Date('2026-12-14T15:00:00-03:00').getTime();
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  let r=Math.max(0,alvo-Date.now());
+  if(r===0){document.getElementById('timer').innerHTML='<div style="grid-column:1/-1"><b>É hoje!</b><small>Chegou o grande dia</small></div>';return}
+  d.textContent=pad(Math.floor(r/864e5));h.textContent=pad(Math.floor(r/36e5)%24);m.textContent=pad(Math.floor(r/6e4)%60);s.textContent=pad(Math.floor(r/1e3)%60);
+  setTimeout(tick,1000);
+}
+const d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');tick();
+
+// agenda (Google Calendar)
+document.getElementById('agenda').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Casamento Luís & Vaniele')+'&dates=20261214T180000Z/20261214T230000Z&location='+encodeURIComponent('R. Praia Funda, 31 - Vilas do Atlântico, Lauro de Freitas - BA, 42707-220')+'&details='+encodeURIComponent('Confirme sua presença: https://rizerprodutora-hub.github.io/casamento-luis-vaniele/');
+
+// RSVP
+const form=document.getElementById('form'),campoQtd=document.getElementById('campo-qtd');
+form.vai.forEach(r=>r.onchange=()=>campoQtd.style.display=form.vai.value==='sim'?'':'none');
+form.onsubmit=e=>{
+  e.preventDefault();
+  const nome=document.getElementById('nome').value.trim(),err=document.getElementById('erro-nome');
+  if(!nome){err.style.display='block';document.getElementById('nome').focus();return}
+  err.style.display='none';
+  const vai=form.vai.value==='sim',qtd=document.getElementById('qtd').value,msg=document.getElementById('msg').value.trim();
+  let t=vai?`Olá, Luís e Vaniele! 💍\n\n✅ *Confirmo presença* no casamento de vocês!\n\n👤 Nome: ${nome}\n👥 Pessoas: ${qtd}`:`Olá, Luís e Vaniele!\n\nInfelizmente *não poderei ir* ao casamento. 😔\n\n👤 Nome: ${nome}`;
+  if(msg)t+=`\n\n💌 Recado: ${msg}`;
+  window.open(`https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`,'_blank');
+};
+
+// nav + reveal
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>80),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('pres')?(i%3)*.08:0)+'s';io.observe(el)});
+</script>
+</body>
+</html>
