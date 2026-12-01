@@ -17,10 +17,11 @@
 :root{--branco:#fbf8f1;--creme:#f3eee2;--oliva:#55602f;--oliva-esc:#3a4220;--ouro:#b08d57;--ouro-esc:#8c6d3c;--ouro-claro:#dcc394;--tinta:#2c2f22;--cinza:#5b5e4f;--borda:rgba(176,141,87,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--branco);color:var(--tinta);font-family:'Jost',sans-serif;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-variant-numeric:lining-nums;background:var(--branco);color:var(--tinta);font-family:'Jost',sans-serif;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 button{font-family:inherit}
 .serif{font-family:'Cormorant Garamond',serif}
+*{font-variant-numeric:lining-nums}
 .wrap{width:min(1080px,90vw);margin:0 auto}
 section{padding:96px 0;position:relative}
 .eyebrow{font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ouro-esc);font-weight:600}
@@ -64,6 +65,7 @@ main,footer{position:relative;z-index:2}
 @keyframes letra{from{opacity:0;transform:translateY(30px) rotateX(70deg)}to{opacity:1;transform:none}}
 .mono .letras i{width:.13em;height:.13em;background:var(--ouro);transform:rotate(45deg);animation:gema 2.4s ease-in-out infinite}
 @keyframes gema{50%{transform:rotate(225deg) scale(1.35)}}
+.mono .brilhos{position:absolute;inset:0;transform-style:preserve-3d}
 .mono .brilhos b{position:absolute;width:10px;height:10px;background:var(--ouro);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:cintila 2.6s ease-in-out infinite;transform:translateZ(80px)}
 .mono .brilhos b:nth-child(1){top:20%;left:18%}.mono .brilhos b:nth-child(2){top:26%;right:16%;animation-delay:-.7s;width:14px;height:14px}.mono .brilhos b:nth-child(3){bottom:24%;left:22%;animation-delay:-1.3s}.mono .brilhos b:nth-child(4){bottom:20%;right:22%;animation-delay:-2s;width:7px;height:7px}
 @keyframes cintila{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
