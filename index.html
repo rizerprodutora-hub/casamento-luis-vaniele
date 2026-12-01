@@ -7,7 +7,9 @@
 <meta name="description" content="Você é nosso convidado! Casamento de Luís & Vaniele — 14 de dezembro de 2026, às 15h, em Vilas do Atlântico.">
 <meta property="og:title" content="Luís & Vaniele · Vamos casar!">
 <meta property="og:description" content="14 de dezembro de 2026 · 15h · Vilas do Atlântico. Confirme sua presença!">
-<meta property="og:image" content="https://rizerprodutora-hub.github.io/casamento-luis-vaniele/img/casal.jpg">
+<meta property="og:image" content="https://rizerprodutora-hub.github.io/casamento-luis-vaniele/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,6 +249,9 @@ footer p{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:
 .contador button{width:48px;height:48px;border-radius:50%;border:0;background:var(--creme);color:var(--oliva-esc);font-size:1.6rem;cursor:pointer;transition:.2s}
 .contador button:active{transform:scale(.9)}
 .contador b{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--oliva-esc);min-width:50px;text-align:center}
+.acomp{margin-top:10px}
+.acomp input{width:100%;padding:13px 16px;border:1.5px solid #ddd3bd;border-radius:14px;font-family:Jost;font-size:1rem;background:#fff;animation:entra .4s}
+.acomp input:focus{outline:none;border-color:var(--ouro)}
 .erro{color:#a33a2c;font-size:.9rem;margin-top:6px;display:none;font-weight:500}
 
 .cores{display:flex;justify-content:center;gap:34px;margin:10px 0 26px}
@@ -442,6 +447,16 @@ footer p{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:
       <div class="campo" id="campoQtd" style="display:none">
         <label class="l">Quantas pessoas, contando você?</label>
         <div class="contador"><button type="button" id="menos" aria-label="Menos">−</button><b id="qtd">1</b><button type="button" id="mais" aria-label="Mais">+</button></div>
+        <div id="acomps"></div>
+        <p class="erro" id="eAcomp">Preencha o nome de cada acompanhante.</p>
+      </div>
+      <div class="campo">
+        <label class="l">Você é convidado de quem?</label>
+        <div class="escolha" id="lado">
+          <button type="button" data-v="noivo"><span class="e">Noivo</span>Amigo ou família do Luís</button>
+          <button type="button" data-v="noiva"><span class="e">Noiva</span>Amigo ou família da Vaniele</button>
+        </div>
+        <p class="erro" id="eLado">Escolha de quem você é convidado.</p>
       </div>
     </div>
 
@@ -470,7 +485,7 @@ footer p{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:
       <p class="eyebrow">Pagamento</p>
       <h3>Envie seu presente pelo Pix</h3>
       <p class="desc" id="pagItens"></p>
-      <div class="pag-total"><small>Valor total</small><b id="brTotal">R$ 0</b></div>
+      <div class="pag-total"><small>Valor total</small><b id="brTotal">R$ 0</b><small style="margin-top:6px">Vai cair na conta de <b style="font-family:Jost;font-size:1rem;color:var(--oliva-esc)">Vaniele Nascimento de Andrade</b> · PicPay</small></div>
       <button class="btn btn-ouro pag-btn" id="copiarBr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copiar Pix com o valor</button>
       <code class="mini" id="br" style="display:none"></code><span id="linhaBr" hidden></span>
       <ol class="como">
@@ -479,7 +494,7 @@ footer p{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:
         <li>Escolha <b>“Pix copia e cola”</b>, cole o código e confirme. O valor já vem preenchido.</li>
       </ol>
       <div class="pix">
-        <div class="linha"><div><small>Prefere digitar? Chave Pix (celular)</small><code>71992547612</code></div><button class="copiar" data-copiar="71992547612">Copiar</button></div>
+        <div class="linha"><div><small>Prefere digitar? Chave Pix (celular)</small><code>71996853585</code><small style="letter-spacing:.02em;text-transform:none;color:var(--cinza);font-weight:400;margin-top:4px">Vaniele Nascimento de Andrade · PicPay</small></div><button class="copiar" data-copiar="71996853585">Copiar</button></div>
       </div>
       <label class="check" style="margin-top:16px"><input type="checkbox" id="pixFeito"> Já fiz o Pix</label>
     </div>
@@ -514,7 +529,7 @@ footer p{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:
 <div class="toast" id="toast">Copiado!</div>
 
 <script>
-const ZAP='5571992547612',CHAVE='+5571992547612',$=id=>document.getElementById(id);
+const ZAP_NOIVA='5571992547612',ZAP_NOIVO='5571996203005',CHAVE='+5571996853585',$=id=>document.getElementById(id);
 const ALVO=new Date('2026-12-14T15:00:00-03:00').getTime();
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 
@@ -582,7 +597,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 $('lista').innerHTML=PRES.map((p,i)=>`<button type="button" class="item" data-i="${i}"><span class="ic">${svg(p[2])}</span><span class="n"><b>${p[0]}</b><span>${brl(p[1])}</span></span><span class="add">+</span></button>`).join('')+
 `<button type="button" class="item" data-i="livre"><span class="ic">${svg('livre')}</span><span class="n"><b>Valor livre</b><span style="font-family:Jost;font-size:.9rem;font-weight:400;color:var(--cinza)">O que o coração mandar</span></span><span class="add">+</span></button><div class="livre-in" id="livreBox"><span>R$</span><input id="livre" inputmode="decimal" placeholder="0,00" aria-label="Valor livre"></div>`;
 
-const S={nome:'',vai:'',qtd:1,sel:new Set(),livre:0};
+const S={nome:'',vai:'',lado:'',acomps:[],qtd:1,sel:new Set(),livre:0};
 const total=()=>[...S.sel].reduce((t,i)=>t+(i==='livre'?S.livre:PRES[i][1]),0);
 $('lista').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const i=b.dataset.i;
   S.sel.has(i)?S.sel.delete(i):S.sel.add(i);b.classList.toggle('sel');b.querySelector('.add').textContent=S.sel.has(i)?'✓':'+';
@@ -592,7 +607,7 @@ $('livre').oninput=e=>{S.livre=parseFloat(e.target.value.replace(/\./g,'').repla
 
 const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
-function brcode(v){let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',CHAVE))+f('52','0000')+f('53','986');if(v>0)p+=f('54',v.toFixed(2));p+=f('58','BR')+f('59','LUIS E VANIELE')+f('60','LAURO DE FREITA')+f('62',f('05','CASAMENTO'))+'6304';return p+crc16(p)}
+function brcode(v){let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',CHAVE))+f('52','0000')+f('53','986');if(v>0)p+=f('54',v.toFixed(2));p+=f('58','BR')+f('59','VANIELE N DE ANDRADE')+f('60','LAURO DE FREITA')+f('62',f('05','CASAMENTO'))+'6304';return p+crc16(p)}
 function atualizaPix(){const t=total();$('totalV').textContent=brl(t);$('linhaBr').style.display=t>0?'flex':'none';$('br').textContent=brcode(t);$('brTotal').textContent=brl(t);
   if(passo===3)$('avancar').textContent=t>0?'Ir para o pagamento':'Pular presente';
   $('pagItens').textContent=[...S.sel].map(i=>i==='livre'?'Valor livre':PRES[i][0]).join(' + ')}
@@ -610,8 +625,11 @@ const flu=$('fluxo');
 document.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>{flu.classList.add('on');document.body.style.overflow='hidden';$('barra').classList.remove('on');vai(passo>4?1:passo,false)});
 $('fecharF').onclick=()=>{flu.classList.remove('on');document.body.style.overflow=''};
 $('vai').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vai=b.dataset.v;[...$('vai').children].forEach(x=>x.classList.toggle('sel',x===b));$('campoQtd').style.display=S.vai==='sim'?'':'none';$('eVai').style.display='none'});
-$('menos').onclick=()=>{S.qtd=Math.max(1,S.qtd-1);$('qtd').textContent=S.qtd};
-$('mais').onclick=()=>{S.qtd=Math.min(10,S.qtd+1);$('qtd').textContent=S.qtd};
+function acomps(){const box=$('acomps'),vals=[...box.querySelectorAll('input')].map(i=>i.value);box.innerHTML='';
+  for(let i=2;i<=S.qtd;i++){const d=document.createElement('div');d.className='acomp';d.innerHTML=`<input placeholder="Nome do acompanhante ${i-1}" aria-label="Nome do acompanhante ${i-1}">`;d.firstChild.value=vals[i-2]||'';box.appendChild(d)}}
+$('menos').onclick=()=>{S.qtd=Math.max(1,S.qtd-1);$('qtd').textContent=S.qtd;acomps()};
+$('mais').onclick=()=>{S.qtd=Math.min(10,S.qtd+1);$('qtd').textContent=S.qtd;acomps()};
+$('lado').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.lado=b.dataset.v;[...$('lado').children].forEach(x=>x.classList.toggle('sel',x===b));$('eLado').style.display='none'});
 
 const ordem=()=>{const o=S.vai==='nao'?[1,3]:[1,2,3];if(total()>0)o.push(6);o.push(4);return o};
 function vai(n,volta){
@@ -631,21 +649,28 @@ function vai(n,volta){
 function montaResumo(){
   const t=total(),itens=[...S.sel].map(i=>i==='livre'?`Valor livre (${brl(S.livre)})`:PRES[i][0]);
   $('resumo').innerHTML=`<div><span>Nome</span><b>${esc(S.nome)}</b></div><div><span>Resposta</span><b>${S.vai==='sim'?'Vou! 🎉':'Não poderei ir'}</b></div>`+
-  (S.vai==='sim'?`<div><span>Pessoas</span><b>${S.qtd}</b></div>`:'')+
+  (S.vai==='sim'?`<div><span>Pessoas</span><b>${S.qtd}${S.acomps.length?'<br>'+S.acomps.map(esc).join(', '):''}</b></div>`:'')+`<div><span>Convidado de</span><b>${S.lado==='noivo'?'Noivo (Luís)':'Noiva (Vaniele)'}</b></div>`+
   `<div><span>Presente</span><b>${itens.length?itens.join(', ')+'<br>'+brl(t):'Nenhum'}</b></div>`;
 }
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function textoZap(){
   const t=total(),itens=[...S.sel].map(i=>i==='livre'?`Valor livre — ${brl(S.livre)}`:`${PRES[i][0]} — ${brl(PRES[i][1])}`);
-  let m=S.vai==='sim'?`Olá, Luís e Vaniele! 💍\n\n✅ *Confirmo presença* no casamento!\n\n👤 Nome: ${S.nome}\n👥 Pessoas: ${S.qtd}`:`Olá, Luís e Vaniele!\n\nInfelizmente *não poderei ir* ao casamento. 😔\n\n👤 Nome: ${S.nome}`;
+  let m=S.vai==='sim'?`Olá, Luís e Vaniele! 💍\n\n✅ *Confirmo presença* no casamento!\n\n👤 Nome: ${S.nome}\n👥 Pessoas: ${S.qtd}${S.acomps.length?'
+'+S.acomps.map(n=>'   • '+n).join('
+'):''}
+💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`:`Olá, Luís e Vaniele!\n\nInfelizmente *não poderei ir* ao casamento. 😔\n\n👤 Nome: ${S.nome}
+💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`;
   if(itens.length)m+=`\n\n🎁 Presente via Pix:\n• ${itens.join('\n• ')}\n💰 Total: ${brl(t)}\n${$('pixFeito').checked?'✅ Pix já enviado':'⏳ Vou enviar o Pix'}`;
   const r=$('msg').value.trim();if(r)m+=`\n\n💌 Recado: ${r}`;
-  return `https://wa.me/${ZAP}?text=${encodeURIComponent(m)}`;
+  return `https://wa.me/${S.lado==='noivo'?ZAP_NOIVO:ZAP_NOIVA}?text=${encodeURIComponent(m)}`;
 }
 $('avancar').onclick=()=>{
   if(passo===1){S.nome=$('nome').value.trim();let ok=true;
     $('eNome').style.display=S.nome?'none':'block';if(!S.nome)ok=false;
     $('eVai').style.display=S.vai?'none':'block';if(!S.vai)ok=false;
+    $('eLado').style.display=S.lado?'none':'block';if(!S.lado)ok=false;
+    S.acomps=S.vai==='sim'?[...$('acomps').querySelectorAll('input')].map(i=>i.value.trim()):[];
+    const falta=S.acomps.some(n=>!n);$('eAcomp').style.display=falta?'block':'none';if(falta)ok=false;
     if(!ok)return;}
   if(passo===2&&!$('entendi').checked){$('eTraje').style.display='block';return}
   if(passo===4){window.open(textoZap(),'_blank');enviado=true;localStorage.setItem('lv_ok','1');
