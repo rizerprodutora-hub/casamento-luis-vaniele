@@ -655,11 +655,7 @@ function montaResumo(){
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function textoZap(){
   const t=total(),itens=[...S.sel].map(i=>i==='livre'?`Valor livre — ${brl(S.livre)}`:`${PRES[i][0]} — ${brl(PRES[i][1])}`);
-  let m=S.vai==='sim'?`Olá, Luís e Vaniele! 💍\n\n✅ *Confirmo presença* no casamento!\n\n👤 Nome: ${S.nome}\n👥 Pessoas: ${S.qtd}${S.acomps.length?'
-'+S.acomps.map(n=>'   • '+n).join('
-'):''}
-💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`:`Olá, Luís e Vaniele!\n\nInfelizmente *não poderei ir* ao casamento. 😔\n\n👤 Nome: ${S.nome}
-💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`;
+  let m=S.vai==='sim'?`Olá, Luís e Vaniele! 💍\n\n✅ *Confirmo presença* no casamento!\n\n👤 Nome: ${S.nome}\n👥 Pessoas: ${S.qtd}${S.acomps.length?'\n'+S.acomps.map(n=>'   • '+n).join('\n'):''}\n💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`:`Olá, Luís e Vaniele!\n\nInfelizmente *não poderei ir* ao casamento. 😔\n\n👤 Nome: ${S.nome}\n💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`;
   if(itens.length)m+=`\n\n🎁 Presente via Pix:\n• ${itens.join('\n• ')}\n💰 Total: ${brl(t)}\n${$('pixFeito').checked?'✅ Pix já enviado':'⏳ Vou enviar o Pix'}`;
   const r=$('msg').value.trim();if(r)m+=`\n\n💌 Recado: ${r}`;
   return `https://wa.me/${S.lado==='noivo'?ZAP_NOIVO:ZAP_NOIVA}?text=${encodeURIComponent(m)}`;
