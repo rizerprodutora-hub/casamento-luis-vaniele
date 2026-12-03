@@ -624,7 +624,7 @@ let passo=1,hist=[];
 const flu=$('fluxo');
 document.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>{flu.classList.add('on');document.body.style.overflow='hidden';$('barra').classList.remove('on');vai(passo>4?1:passo,false)});
 $('fecharF').onclick=()=>{flu.classList.remove('on');document.body.style.overflow=''};
-$('vai').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vai=b.dataset.v;[...$('vai').children].forEach(x=>x.classList.toggle('sel',x===b));$('campoQtd').style.display=S.vai==='sim'?'':'none';$('eVai').style.display='none'});
+$('vai').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vai=b.dataset.v;[...$('vai').children].forEach(x=>x.classList.toggle('sel',x===b));$('eVai').style.display='none'});
 function acomps(){const box=$('acomps'),vals=[...box.querySelectorAll('input')].map(i=>i.value);box.innerHTML='';
   for(let i=2;i<=S.qtd;i++){const d=document.createElement('div');d.className='acomp';d.innerHTML=`<input placeholder="Nome do acompanhante ${i-1}" aria-label="Nome do acompanhante ${i-1}">`;d.firstChild.value=vals[i-2]||'';box.appendChild(d)}}
 $('menos').onclick=()=>{S.qtd=Math.max(1,S.qtd-1);$('qtd').textContent=S.qtd;acomps()};
@@ -649,13 +649,13 @@ function vai(n,volta){
 function montaResumo(){
   const t=total(),itens=[...S.sel].map(i=>i==='livre'?`Valor livre (${brl(S.livre)})`:PRES[i][0]);
   $('resumo').innerHTML=`<div><span>Nome</span><b>${esc(S.nome)}</b></div><div><span>Resposta</span><b>${S.vai==='sim'?'Vou! 🎉':'Não poderei ir'}</b></div>`+
-  (S.vai==='sim'?`<div><span>Pessoas</span><b>${S.qtd}${S.acomps.length?'<br>'+S.acomps.map(esc).join(', '):''}</b></div>`:'')+`<div><span>Convidado de</span><b>${S.lado==='noivo'?'Noivo (Luís)':'Noiva (Vaniele)'}</b></div>`+
+  `<div><span>Convidado de</span><b>${S.lado==='noivo'?'Noivo (Luís)':'Noiva (Vaniele)'}</b></div>`+
   `<div><span>Presente</span><b>${itens.length?itens.join(', ')+'<br>'+brl(t):'Nenhum'}</b></div>`;
 }
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function textoZap(){
   const t=total(),itens=[...S.sel].map(i=>i==='livre'?`Valor livre — ${brl(S.livre)}`:`${PRES[i][0]} — ${brl(PRES[i][1])}`);
-  let m=S.vai==='sim'?`Olá, Luís e Vaniele! 💍\n\n✅ *Confirmo presença* no casamento!\n\n👤 Nome: ${S.nome}\n👥 Pessoas: ${S.qtd}${S.acomps.length?'\n'+S.acomps.map(n=>'   • '+n).join('\n'):''}\n💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`:`Olá, Luís e Vaniele!\n\nInfelizmente *não poderei ir* ao casamento. 😔\n\n👤 Nome: ${S.nome}\n💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`;
+  let m=S.vai==='sim'?`Olá, Luís e Vaniele! 💍\n\n✅ *Confirmo presença* no casamento!\n\n👤 Nome: ${S.nome}\n💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`:`Olá, Luís e Vaniele!\n\nInfelizmente *não poderei ir* ao casamento. 😔\n\n👤 Nome: ${S.nome}\n💛 Convidado(a) ${S.lado==='noivo'?'do noivo':'da noiva'}`;
   if(itens.length)m+=`\n\n🎁 Presente via Pix:\n• ${itens.join('\n• ')}\n💰 Total: ${brl(t)}\n${$('pixFeito').checked?'✅ Pix já enviado':'⏳ Vou enviar o Pix'}`;
   const r=$('msg').value.trim();if(r)m+=`\n\n💌 Recado: ${r}`;
   return `https://wa.me/${S.lado==='noivo'?ZAP_NOIVO:ZAP_NOIVA}?text=${encodeURIComponent(m)}`;
